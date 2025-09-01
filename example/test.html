@@ -4,8 +4,8 @@
         <title>three.js webgl - order independent transparency</title>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-        <!-- <link type="text/css" rel="stylesheet" href="main.css"> -->
-         <style>
+        <link type="text/css" rel="stylesheet" href="main.css">
+         <!-- <style>
             body {
                 margin: 0;
                 /* background-color: #333333; */
@@ -15,7 +15,7 @@
                 line-height: 24px;
                 overscroll-behavior: none;
              }
-         </style>
+         </style> -->
     </head>
     <body>
 
@@ -43,7 +43,7 @@
                  "imports": {
                     "three": "https://unpkg.com/three@0.168.0/build/three.module.js",
                     "three/addons/": "https://unpkg.com/three@0.168.0/examples/jsm/",
-                    "three-wboit": "https://unpkg.com/three-wboit@1.0.15/build/index.module.js"
+                    "three-wboit": "/build/index.module.js"
                 }
             }
         </script>
@@ -66,7 +66,7 @@
 
             const params = {
                 enabled: true,
-                colorSpace: THREE.SRGBColorSpace ,
+                colorSpace: THREE.LinearSRGBColorSpace ,
                 background: false,
                 transparent: true,
                 opacity: 0.75,
@@ -102,7 +102,7 @@
 
                 // scene
                 scene = new THREE.Scene();
-                scene.add(new THREE.AmbientLight(0xffffff, 1.0));
+                scene.add(new THREE.AmbientLight(0xffffff, 3.2));
                 
 
                 loader.load('./models/oit_testing.glb', function (gltf) {

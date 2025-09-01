@@ -1233,5 +1233,7 @@
 	exports.WboitUtils = WboitUtils;
 	exports.sRGBShader = sRGBShader;
 
+	Object.defineProperty(exports, '__esModule', { value: true });
+
 }));
 //# sourceMappingURL=index.umd.cjs.map

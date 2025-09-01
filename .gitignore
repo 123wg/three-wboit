@@ -6,9 +6,11 @@
 !.vscode/extensions.json
 *.code-workspace
 test/
+build/
 
 # Local History for Visual Studio Code
 .history/
 
 # Mac Hidden Files
 .DS_Store
+node_modules/
