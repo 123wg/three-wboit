@@ -8,7 +8,7 @@
          <style>
             body {
                 margin: 0;
-                background-color: #333333;
+                /* background-color: #333333; */
                 color: #fff;
                 font-family: Monospace;
                 font-size: 13px;
@@ -57,21 +57,16 @@
             import { TexturePass } from 'three/addons/postprocessing/TexturePass.js';
 
             // // NPM
-            import { MeshWboitMaterial } from 'three-wboit';
             import { sRGBShader } from 'three-wboit';
             import { WboitPass } from 'three-wboit';
             import { WboitUtils } from 'three-wboit';
 
-            // // Local
-            // import { MeshWboitMaterial } from '../src/materials/MeshWboitMaterial.js';
-            // import { WboitPass } from '../src/WboitPass.js';
-            // import { WboitUtils } from '../src/WboitUtils.js';
 
             let gl, scene, camera, controls, renderer, texturePass, wboitPass;
 
             const params = {
                 enabled: true,
-                colorSpace: THREE.LinearSRGBColorSpace,
+                colorSpace: THREE.SRGBColorSpace ,
                 background: false,
                 transparent: true,
                 opacity: 0.75,
@@ -84,7 +79,7 @@
 
             function init() {
 
-                renderer = new THREE.WebGLRenderer({ preserveDrawingBuffer: true });
+                renderer = new THREE.WebGLRenderer({ antialias: true });
                 renderer.autoClear = false;
                 renderer.outputColorSpace = params.colorSpace;
                 document.body.appendChild(renderer.domElement);
@@ -96,12 +91,7 @@
 
                 controls = new OrbitControls(camera, renderer.domElement);
 
-                // materials
-                const wboitMaterial = new MeshWboitMaterial();
-                const opaqueMaterial = new THREE.MeshBasicMaterial({
-                    side: THREE.DoubleSide,
-                    color: new THREE.Color(0.85, 0.85, 0.85),
-                } );
+                
                 const textureLoader = new THREE.TextureLoader();
 
                 // loader
@@ -113,6 +103,7 @@
                 // scene
                 scene = new THREE.Scene();
                 scene.add(new THREE.AmbientLight(0xffffff, 1.0));
+                
 
                 loader.load('./models/oit_testing.glb', function (gltf) {
                     scene.add(gltf.scene);
@@ -187,8 +178,8 @@
                 if (!scene) return;
 
                 // clear
-                renderer.setClearColor(0.0, 0.0, 0.0);
-                renderer.clear(true, true, true);
+                // renderer.clear(true, true, true);
+                renderer.clear();
 
                 // background
                 if (params.background) texturePass.render(renderer);
